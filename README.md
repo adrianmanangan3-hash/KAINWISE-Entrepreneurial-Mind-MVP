@@ -71,7 +71,7 @@ Demo credentials:
 python app.py
 ```
 
-Open `http://localhost:5000`.
+Open `http://localhost:5001`.
 
 ## Run from VS Code and test on Android
 
@@ -129,7 +129,7 @@ The repository includes a ready-to-run demo SQLite database (`kainwise.db`) plus
 
 ## Environment variables
 
-- `PORT`: HTTP port, defaults to `5000`
+- `PORT`: HTTP port, defaults to `5001`
 - `KAINWISE_DATABASE`: optional custom SQLite path
 - `KAINWISE_SECRET_KEY`: Flask session secret; set a random value in deployment
 
