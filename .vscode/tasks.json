@@ -1,0 +1,62 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "KAINWISE: Start web server",
+      "type": "process",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe",
+      "args": [
+        "app.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PORT": "5001"
+        }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "kainwise",
+        "pattern": {
+          "regexp": "^(.*)$"
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Serving Flask app",
+          "endsPattern": "Running on http://"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "KAINWISE: Start Android emulator",
+      "type": "shell",
+      "command": "android",
+      "args": [
+        "emulator",
+        "start",
+        "medium_phone"
+      ],
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "KAINWISE: Run web + emulator",
+      "dependsOn": [
+        "KAINWISE: Start web server",
+        "KAINWISE: Start Android emulator"
+      ],
+      "dependsOrder": "parallel",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    }
+  ]
+}
