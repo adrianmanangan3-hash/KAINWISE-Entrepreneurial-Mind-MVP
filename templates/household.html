@@ -1,0 +1,2 @@
+{% extends "base.html" %}
+{% block content %}<div class="page narrow"><div class="card"><h1>Household Members</h1>{% for member in members %}<div class="list-row"><b>{{ member.name }}</b><small>{{ member.email }} · {{ member.role }}</small></div>{% endfor %}</div></div>{% endblock %}

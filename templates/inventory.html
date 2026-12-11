@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Inventory - KAINWISE{% endblock %}
+{% block content %}
+<div class="page">
+  <header class="page-head"><div><p class="eyebrow">Household inventory</p><h1>Food Inventory</h1></div></header>
+  <section class="grid-two inventory-layout">
+    <form class="card form-card" method="post">
+      <h2>Add food item</h2>
+      <label>Item name<input name="name" placeholder="e.g. Chicken breast" required></label>
+      <div class="form-row">
+        <label>Quantity<input name="quantity" placeholder="2 kg"></label>
+        <label>Storage
+          <select name="location"><option>Refrigerator</option><option>Freezer</option><option>Pantry</option><option>Counter</option></select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label>Purchase date<input type="date" name="purchase_date"></label>
+        <label>Package/best-before date<input type="date" name="expiration_date"></label>
+      </div>
+      <label class="check"><input type="checkbox" name="priority"> Mark as priority / Use First</label>
+      <button class="button" type="submit">Add to inventory</button>
+    </form>
+    <div class="card">
+      <div class="card-head"><div><p class="eyebrow">Available</p><h2>{{ items|length }} items</h2></div></div>
+      {% for item in items %}
+      <div class="list-row">
+        <div class="icon">🥘</div>
+        <div class="grow"><b>{{ item.name }}</b><small>{{ item.quantity or "No quantity" }} · {{ item.location or "No location" }}{% if item.expiration_date %} · {{ item.expiration_date }}{% endif %}</small></div>
+        <form method="post" action="{{ url_for('item_action', item_id=item.id, action='priority') }}"><button class="icon-button {% if item.priority %}active{% endif %}" title="Toggle priority">★</button></form>
+        <form method="post" action="{{ url_for('item_action', item_id=item.id, action='consume') }}"><button class="small-button">Used</button></form>
+        <form method="post" action="{{ url_for('item_action', item_id=item.id, action='delete') }}"><button class="icon-button" title="Delete">×</button></form>
+      </div>
+      {% else %}
+      <p class="empty">No food items yet. Add one using the form.</p>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

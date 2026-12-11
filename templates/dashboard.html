@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - KAINWISE{% endblock %}
+{% block content %}
+<div class="page">
+  <header class="page-head">
+    <div><p class="eyebrow">{{ user.household_name }}</p><h1>Good day, {{ user.name }}</h1></div>
+  </header>
+  <section class="stats">
+    <div class="stat"><span>Inventory</span><strong>{{ items|length }}</strong><small>available items</small></div>
+    <a class="stat" href="{{ url_for('shopping') }}"><span>Shopping</span><strong>{{ shopping_count }}</strong><small>items needed</small></a>
+    <a class="stat" href="{{ url_for('waste') }}"><span>Estimated waste</span><strong>₱{{ "%.2f"|format(waste_total) }}</strong><small>recorded cost</small></a>
+  </section>
+  <section class="grid-two">
+    <div class="card">
+      <div class="card-head"><div><p class="eyebrow">Priority</p><h2>Use First</h2></div><a href="{{ url_for('inventory') }}">View inventory</a></div>
+      {% if use_first %}
+        {% for item in use_first %}
+        <div class="list-row">
+          <div class="icon">🥕</div>
+          <div><b>{{ item.name }}</b><small>{{ item.quantity or "Quantity not set" }} · {{ item.location or "No location" }}</small></div>
+          <span class="badge {% if item.days_left is not none and item.days_left < 0 %}danger{% endif %}">
+            {% if item.days_left is none %}Priority{% elif item.days_left < 0 %}Overdue{% elif item.days_left == 0 %}Today{% else %}{{ item.days_left }} days{% endif %}
+          </span>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p class="empty">No urgent items. Everything is in a good place.</p>
+      {% endif %}
+    </div>
+    <div class="card">
+      <div class="card-head"><div><p class="eyebrow">Quick actions</p><h2>Manage household</h2></div></div>
+      <div class="quick-grid">
+        <a href="{{ url_for('inventory') }}"><span>＋</span><b>Add food</b></a>
+        <a href="{{ url_for('shopping') }}"><span>✓</span><b>Shopping list</b></a>
+        <a href="{{ url_for('leftovers') }}"><span>◷</span><b>Leftovers</b></a>
+        <a href="{{ url_for('waste') }}"><span>₱</span><b>Record waste</b></a>
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

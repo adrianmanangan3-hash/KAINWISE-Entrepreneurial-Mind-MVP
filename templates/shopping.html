@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Shopping - KAINWISE{% endblock %}
+{% block content %}
+<div class="page narrow">
+  <header class="page-head"><div><p class="eyebrow">Before you shop</p><h1>Shopping List</h1></div></header>
+  <form class="card inline-form" method="post">
+    <input name="name" placeholder="Add an item..." required>
+    <button class="button" type="submit">Add item</button>
+  </form>
+  <div class="card list-card">
+    {% for item in items %}
+    <div class="list-row {% if item.purchased %}purchased{% endif %}">
+      <form method="post" action="{{ url_for('shopping_action', item_id=item.id, action='toggle') }}">
+        <button class="check-button" title="Mark purchased">{% if item.purchased %}✓{% endif %}</button>
+      </form>
+      <div class="grow"><b>{{ item.name }}</b></div>
+      <form method="post" action="{{ url_for('shopping_action', item_id=item.id, action='delete') }}"><button class="icon-button">×</button></form>
+    </div>
+    {% else %}<p class="empty">Your shopping list is empty.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

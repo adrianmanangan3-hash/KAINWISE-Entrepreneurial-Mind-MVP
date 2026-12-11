@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Leftovers - KAINWISE{% endblock %}
+{% block content %}
+<div class="page narrow">
+  <header class="page-head"><div><p class="eyebrow">Prepared food</p><h1>Leftovers</h1></div></header>
+  <form class="card inline-form" method="post">
+    <input name="name" placeholder="Leftover name" required>
+    <input name="quantity" placeholder="Quantity">
+    <input type="date" name="stored_date" value="{{ none }}">
+    <button class="button" type="submit">Add leftover</button>
+  </form>
+  <div class="card list-card">
+    {% for record in records %}
+    <div class="list-row">
+      <div class="icon">🍲</div>
+      <div class="grow"><b>{{ record.name }}</b><small>{{ record.quantity or "No quantity" }} · Stored {{ record.stored_date }}</small></div>
+      {% if record.status == 'available' %}
+      <form method="post" action="{{ url_for('leftover_action', leftover_id=record.id, action='consume') }}"><button class="small-button">Consumed</button></form>
+      {% else %}<span class="badge">Consumed</span>{% endif %}
+      <form method="post" action="{{ url_for('leftover_action', leftover_id=record.id, action='delete') }}"><button class="icon-button">×</button></form>
+    </div>
+    {% else %}<p class="empty">No leftovers recorded.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

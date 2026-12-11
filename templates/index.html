@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Save Food. Save Money. Waste Less.</p>
+    <h1>Know what you have.<br><em>Use it in time.</em></h1>
+    <p class="lead">KAINWISE helps households track groceries, leftovers, expiration dates, and shopping in one simple place.</p>
+    <div class="actions">
+      <a class="button" href="{{ url_for('register') }}">Create free account</a>
+      <a class="button ghost" href="{{ url_for('login') }}">Log in</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="phone">
+      <div class="phone-top">Use-first today</div>
+      <div class="food-row"><span>🥛</span><div><b>Milk</b><small>2 days left</small></div></div>
+      <div class="food-row"><span>🥬</span><div><b>Lettuce</b><small>3 days left</small></div></div>
+      <div class="food-row"><span>🍞</span><div><b>Bread</b><small>Priority</small></div></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
