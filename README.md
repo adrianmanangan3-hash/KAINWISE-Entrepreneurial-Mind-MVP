@@ -28,8 +28,8 @@ This prototype is an organization and reminder tool. It does not determine wheth
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd <REPOSITORY_FOLDER>
+git clone https://github.com/adrianmanangan3-hash/KAINWISE-Entrepreneurial-Mind-MVP.git
+cd KAINWISE-Entrepreneurial-Mind-MVP
 ```
 
 ### 2. Create a virtual environment
